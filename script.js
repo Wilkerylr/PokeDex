@@ -30,15 +30,57 @@ function buscarPokemon() {
         .then(data => {
             respuesta.textContent = `Pokémon encontrado: ${data.name}`;
             pokemonData.innerHTML = `
-                <h2>${data.name}</h2>
-                <img src="${data.sprites.front_default}" alt="${data.name}">
-                <p>Número: ${data.id}</p>
-                <p>Tipos: ${data.types.map(t => t.type.name).join(", ")}</p>
-                <p>Habilidades: ${data.abilities.map(a => a.ability.name).join(", ")}</p>
-                <p>Estadísticas:</p>
-                <ul>
-                    ${data.stats.map(s => `<li>${s.stat.name}: ${s.base_stat}</li>`).join("")}
-                </ul>
+                <div class="pokemon-image-container">
+                    <img src="${data.sprites.front_default}" alt="${data.name}">
+                    <h2>${data.name}</h2>
+                </div>
+                <div class="pokemon-info">
+                    <p>Número: ${data.id}</p>
+                    <p>Tipos: ${data.types.map(t => t.type.name).join(", ")}</p>
+                    <p>Habilidades: ${data.abilities.map(a => a.ability.name).join(", ")}</p>
+                    <p>Estadísticas:</p>
+                    <div class="stats-container">
+                        ${data.stats.map(s => {
+                            // Traducir nombres de estadísticas a español
+                            const statNames = {
+                                'hp': 'Vida',
+                                'attack': 'Ataque',
+                                'defense': 'Defensa',
+                                'special-attack': 'Ataque Especial',
+                                'special-defense': 'Defensa Especial',
+                                'speed': 'Velocidad'
+                            };
+                            
+                            const spanishName = statNames[s.stat.name] || s.stat.name;
+                            // Generar nombre de clase en español
+                            const classNames = {
+                                'hp': 'vida',
+                                'attack': 'ataque',
+                                'defense': 'defensa',
+                                'special-attack': 'ataque-especial',
+                                'special-defense': 'defensa-especial',
+                                'speed': 'velocidad'
+                            };
+                            
+                            const className = classNames[s.stat.name] || s.stat.name;
+                            
+                            return `
+                                <div class="stat-item">
+                                    <div class="stat-label">
+                                        <span>${spanishName}</span>
+                                        <span>${s.base_stat}</span>
+                                    </div>
+                                    <div class="stat-bar-container">
+                                        <div class="stat-bar stat-${className}" 
+                                             style="width: ${Math.min((s.base_stat / 255) * 100, 100)}%" 
+                                             data-value="${s.base_stat}">
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
             `;
         })
         .catch(error => {

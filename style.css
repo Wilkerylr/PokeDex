@@ -41,7 +41,7 @@ body {
 
 #ContenedorPokemon {
     background-color: rgba(145, 178, 228, 0.267);
-    height: 80vh;
+    height: 90vh;
 }
 
 #Busqueda {
@@ -77,5 +77,102 @@ body {
     color: darkblue;
 }
 
+#PokemonData {
+    width: 70%;
+    min-height: 20%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border-radius: 10px;
+    gap: 40px;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    margin: 0 auto;
+}
+#PokemonData .pokemon-image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+#PokemonData img {
+    width: 250px;
+    height: 250px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+#PokemonData img:hover {
+    transform: scale(1.05);
+}
+#PokemonData h2 {
+    color: #2c2c2c;
+    font-size: 24px;
+    margin: 10px 0 0 0;
+    text-align: center;
+}
+#PokemonData .pokemon-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+#PokemonData p {
+    color: #2c2c2c;
+    font-size: 16px;
+    margin: 5px 0;
+}
 
+/* Estilos para estadísticas visuales */
+.stats-container {
+    margin-top: 20px;
+}
 
+.stat-item {
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.stat-bar-container {
+    width: 100%;
+    height: 12px;
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.stat-bar {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+.stat-bar::after {
+    content: attr(data-value);
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Colores para diferentes estadísticas (en español) */
+.stat-vida { background-color: #ff5252; }
+.stat-ataque { background-color: #ff9800; }
+.stat-defensa { background-color: #4caf50; }
+.stat-ataque-especial { background-color: #2196f3; }
+.stat-defensa-especial { background-color: #9c27b0; }
+.stat-velocidad { background-color: #fdd835; }
